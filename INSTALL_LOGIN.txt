@@ -1,0 +1,11 @@
+NEXTWAVE FMS - ENHANCED LOGIN PACKAGE
+=====================================
+Extract into C:\xampp\htdocs\nextwave_fms (overwriting login.php and logout.php).
+
+Included:
+- login.php: Split-screen NextWave branding, dynamic app_settings logo,
+  show/hide password toggle, Caps Lock warning, remember-email cookie (no passwords),
+  safe post-login redirect (?next=...), automatic password_needs_rehash(),
+  and 15-minute lockout after 5 failed attempts recorded in login_attempts.
+- logout.php: Cleans session cookie & redirects to login.php?logged_out=1.
+- database/login_attempts.sql: Optional audit table SQL.

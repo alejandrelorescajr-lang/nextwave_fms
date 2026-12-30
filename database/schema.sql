@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 27, 2026 at 08:35 AM
+-- Generation Time: Dec 30, 2026 at 08:23 AM
 -- Server version: 10.11.20-MariaDB
 -- PHP Version: 8.6.1
 
@@ -20,6 +20,28 @@ SET time_zone = "+00:00";
 --
 -- Database: `nextwave_fms`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `app_settings`
+--
+
+CREATE TABLE `app_settings` (
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` text DEFAULT NULL,
+  `updated_by` varchar(100) DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `app_settings`
+--
+
+INSERT INTO `app_settings` (`setting_key`, `setting_value`, `updated_by`, `updated_at`) VALUES
+('company_logo', 'assets/uploads/branding/company_logo_20261230_081310.png', 'admin', '2026-12-30 07:13:10'),
+('company_logo_width', '160', 'admin', '2026-12-30 07:04:34'),
+('company_name', 'NEXTWAVE TECH-CONN CORPORATION', 'admin', '2026-12-30 07:04:34');
 
 -- --------------------------------------------------------
 
@@ -103,6 +125,10 @@ CREATE TABLE `audit_logs` (
 -- Dumping data for table `audit_logs`
 --
 
+INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `module`, `record_id`, `details`, `ip_address`, `created_at`) VALUES
+(48, 1, 'UPDATE', 'settings', NULL, '{\"keys\":[\"company_name\",\"trade_name\",\"tin\",\"registration_no\",\"rdo_code\",\"industry\",\"incorporation_date\",\"registered_address\",\"city\",\"province\",\"postal_code\",\"phone\",\"email\",\"website\",\"president_ceo\",\"treasurer\",\"chief_accountant\",\"fiscal_year_end\",\"current_period\",\"period_status\",\"currency\",\"framework\",\"books_mode\",\"balanced_entries\",\"backdated_vouchers\",\"default_voucher_date\",\"auto_journal\",\"vat_status\",\"vat_frequency\",\"withholding_agent\",\"output_vat\",\"ewt_atc\",\"ewt_rate\",\"alphalist_format\",\"tax_certificates\",\"date_format\",\"number_format\",\"landing_page\",\"page_size\",\"session_timeout\",\"password_policy\",\"audit_retention\",\"approval_workflow\",\"autosave\",\"export_format\",\"series_cash_collection_prefix\",\"series_cash_collection_next\",\"series_check_collection_prefix\",\"series_check_collection_next\",\"series_cash_disbursement_prefix\",\"series_cash_disbursement_next\",\"series_check_disbursement_prefix\",\"series_check_disbursement_next\",\"series_petty_cash_prefix\",\"series_petty_cash_next\",\"series_general_journal_prefix\",\"series_general_journal_next\",\"series_journal_entry_prefix\",\"series_journal_entry_next\"]}', '::1', '2026-12-27 07:57:52');
+
+-- --------------------------------------------------------
 
 --
 -- Table structure for table `bank_accounts`
@@ -300,11 +326,6 @@ CREATE TABLE `capex_projects` (
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `capex_projects`
---
-
 
 -- --------------------------------------------------------
 
@@ -563,11 +584,6 @@ CREATE TABLE `checks_register` (
   `created_at` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `checks_register`
---
-
-
 -- --------------------------------------------------------
 
 --
@@ -585,7 +601,68 @@ CREATE TABLE `company_settings` (
 -- Dumping data for table `company_settings`
 --
 
+INSERT INTO `company_settings` (`id`, `setting_key`, `setting_value`, `updated_at`) VALUES
+(122, 'company_name', 'NEXTWAVE TECH-CONN CORPORATION', '2026-12-27 07:57:52'),
+(123, 'trade_name', 'NEXTWAVE', '2026-12-27 07:57:52'),
+(124, 'tin', '', '2026-12-27 07:57:52'),
+(125, 'registration_no', '', '2026-12-27 07:57:52'),
+(126, 'rdo_code', '', '2026-12-27 07:57:52'),
+(127, 'industry', 'Information Technology', '2026-12-27 07:57:52'),
+(128, 'incorporation_date', '', '2026-12-27 07:57:52'),
+(129, 'registered_address', '', '2026-12-27 07:57:52'),
+(130, 'city', '', '2026-12-27 07:57:52'),
+(131, 'province', '', '2026-12-27 07:57:52'),
+(132, 'postal_code', '', '2026-12-27 07:57:52'),
+(133, 'phone', '', '2026-12-27 07:57:52'),
+(134, 'email', '', '2026-12-27 07:57:52'),
+(135, 'website', '', '2026-12-27 07:57:52'),
+(136, 'president_ceo', '', '2026-12-27 07:57:52'),
+(137, 'treasurer', '', '2026-12-27 07:57:52'),
+(138, 'chief_accountant', '', '2026-12-27 07:57:52'),
+(139, 'fiscal_year_end', '12', '2026-12-27 07:57:52'),
+(140, 'current_period', 'December 2026', '2026-12-27 07:57:52'),
+(141, 'period_status', 'Open', '2026-12-27 07:57:52'),
+(142, 'currency', 'PHP', '2026-12-27 07:57:52'),
+(143, 'framework', 'PFRS for SMEs', '2026-12-27 07:57:52'),
+(144, 'books_mode', 'Computerized', '2026-12-27 07:57:52'),
+(145, 'balanced_entries', 'Yes — block unbalanced posts', '2026-12-27 07:57:52'),
+(146, 'backdated_vouchers', 'Within open period only', '2026-12-27 07:57:52'),
+(147, 'default_voucher_date', 'System date', '2026-12-27 07:57:52'),
+(148, 'auto_journal', 'On accountant approval', '2026-12-27 07:57:52'),
+(149, 'vat_status', 'VAT-registered (12%)', '2026-12-27 07:57:52'),
+(150, 'vat_frequency', 'Quarterly (2550Q)', '2026-12-27 07:57:52'),
+(151, 'withholding_agent', 'Yes — EWT / CWT applicable', '2026-12-27 07:57:52'),
+(152, 'output_vat', '12%', '2026-12-27 07:57:52'),
+(153, 'ewt_atc', '', '2026-12-27 07:57:52'),
+(154, 'ewt_rate', '5', '2026-12-27 07:57:52'),
+(155, 'alphalist_format', 'BIR dat / CSV export', '2026-12-27 07:57:52'),
+(156, 'tax_certificates', 'Generate from system', '2026-12-27 07:57:52'),
+(157, 'date_format', 'YYYY-MM-DD', '2026-12-27 07:57:52'),
+(158, 'number_format', '1,234,567.89 (US/PH)', '2026-12-27 07:57:52'),
+(159, 'landing_page', 'Dashboard', '2026-12-27 07:57:52'),
+(160, 'page_size', '25', '2026-12-27 07:57:52'),
+(161, 'session_timeout', '30', '2026-12-27 07:57:52'),
+(162, 'password_policy', 'Strong (8+ chars, mixed)', '2026-12-27 07:57:52'),
+(163, 'audit_retention', '7 years', '2026-12-27 07:57:52'),
+(164, 'approval_workflow', 'Yes — encoder → approver → accountant', '2026-12-27 07:57:52'),
+(165, 'autosave', 'Enabled', '2026-12-27 07:57:52'),
+(166, 'export_format', 'Excel (.xlsx)', '2026-12-27 07:57:52'),
+(167, 'series_cash_collection_prefix', 'CRV', '2026-12-27 07:57:52'),
+(168, 'series_cash_collection_next', '9', '2026-12-27 07:57:52'),
+(169, 'series_check_collection_prefix', 'CCV', '2026-12-27 07:57:52'),
+(170, 'series_check_collection_next', '1', '2026-12-27 07:57:52'),
+(171, 'series_cash_disbursement_prefix', 'CDV', '2026-12-27 07:57:52'),
+(172, 'series_cash_disbursement_next', '2', '2026-12-27 07:57:52'),
+(173, 'series_check_disbursement_prefix', 'CKDV', '2026-12-27 07:57:52'),
+(174, 'series_check_disbursement_next', '4', '2026-12-27 07:57:52'),
+(175, 'series_petty_cash_prefix', 'PCDV', '2026-12-27 07:57:52'),
+(176, 'series_petty_cash_next', '13', '2026-12-27 07:57:52'),
+(177, 'series_general_journal_prefix', 'GJV', '2026-12-27 07:57:52'),
+(178, 'series_general_journal_next', '6', '2026-12-27 07:57:52'),
+(179, 'series_journal_entry_prefix', 'JE', '2026-12-27 07:57:52'),
+(180, 'series_journal_entry_next', '4', '2026-12-27 07:57:52');
 
+-- --------------------------------------------------------
 
 --
 -- Table structure for table `compliance_obligations`
@@ -603,11 +680,6 @@ CREATE TABLE `compliance_obligations` (
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `compliance_obligations`
---
-
 
 -- --------------------------------------------------------
 
@@ -654,11 +726,6 @@ CREATE TABLE `documents` (
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `documents`
---
-
-
 -- --------------------------------------------------------
 
 --
@@ -686,11 +753,6 @@ CREATE TABLE `financing_loans` (
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `cash_account_id` bigint(20) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `financing_loans`
---
-
 
 -- --------------------------------------------------------
 
@@ -874,11 +936,6 @@ CREATE TABLE `journal_entries` (
   `created_at` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `journal_entries`
---
-
-
 -- --------------------------------------------------------
 
 --
@@ -894,11 +951,23 @@ CREATE TABLE `journal_lines` (
   `credit` decimal(15,2) NOT NULL DEFAULT 0.00
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- --------------------------------------------------------
+
 --
--- Dumping data for table `journal_lines`
+-- Table structure for table `login_attempts`
 --
 
+CREATE TABLE `login_attempts` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `email` varchar(190) NOT NULL,
+  `ip_address` varchar(64) NOT NULL,
+  `user_agent` varchar(255) DEFAULT NULL,
+  `success` tinyint(1) NOT NULL DEFAULT 0,
+  `reason` varchar(120) DEFAULT NULL,
+  `attempted_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- --------------------------------------------------------
 
 --
 -- Table structure for table `module_records`
@@ -918,11 +987,6 @@ CREATE TABLE `module_records` (
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `module_records`
---
-
 
 -- --------------------------------------------------------
 
@@ -1077,11 +1141,6 @@ CREATE TABLE `project_costs` (
   `created_by` bigint(20) UNSIGNED NOT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `project_costs`
---
-
 
 -- --------------------------------------------------------
 
@@ -1360,7 +1419,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `password_hash`, `role`, `is_active`, `last_login`, `created_at`, `updated_at`) VALUES
-(1, 'admin@nextwavetechconn.com', 'admin@nextwavetechconn.com', '$2y$12$cUtN7lW5kRPjuMr27.OqpO28jArzbrXUBZhw/.IN0qXaIfiGtyxlW', 'Administrator', 1, '2026-12-27 11:03:22', '2026-12-26 10:45:17', '2026-12-27 03:03:22'),
+(1, 'admin@nextwavetechconn.com', 'admin@nextwavetechconn.com', '$2y$12$cUtN7lW5kRPjuMr27.OqpO28jArzbrXUBZhw/.IN0qXaIfiGtyxlW', 'Administrator', 1, '2026-12-30 15:08:36', '2026-12-26 10:45:17', '2026-12-30 07:08:36'),
 (2, 'Alejandre A. Loresca Jr.', 'alejandre.lorescajr@nextwavetechconn.com', '$2y$12$FYszZhRQA2MU/4hcisGpWeZXeycOrJSI0mGpHuTWO0XeQuBZi4XBe', 'Accountant', 1, NULL, '2026-12-26 17:21:35', '2026-12-26 17:21:35');
 
 -- --------------------------------------------------------
@@ -1392,11 +1451,6 @@ CREATE TABLE `vouchers` (
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `vouchers`
---
-
-
 -- --------------------------------------------------------
 
 --
@@ -1411,12 +1465,6 @@ CREATE TABLE `voucher_lines` (
   `debit` decimal(15,2) NOT NULL DEFAULT 0.00,
   `credit` decimal(15,2) NOT NULL DEFAULT 0.00
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `voucher_lines`
---
-
-
 
 -- --------------------------------------------------------
 
@@ -1434,13 +1482,14 @@ CREATE TABLE `workflow_actions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `workflow_actions`
---
-
-
---
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `app_settings`
+--
+ALTER TABLE `app_settings`
+  ADD PRIMARY KEY (`setting_key`);
 
 --
 -- Indexes for table `arap_entries`
@@ -1695,6 +1744,14 @@ ALTER TABLE `journal_lines`
   ADD KEY `fk_jline_account` (`account_id`);
 
 --
+-- Indexes for table `login_attempts`
+--
+ALTER TABLE `login_attempts`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_email_time` (`email`,`attempted_at`),
+  ADD KEY `idx_ip_time` (`ip_address`,`attempted_at`);
+
+--
 -- Indexes for table `module_records`
 --
 ALTER TABLE `module_records`
@@ -1932,7 +1989,7 @@ ALTER TABLE `asset_depreciation`
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
 
 --
 -- AUTO_INCREMENT for table `bank_accounts`
@@ -2004,7 +2061,7 @@ ALTER TABLE `checks_register`
 -- AUTO_INCREMENT for table `company_settings`
 --
 ALTER TABLE `company_settings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=122;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=181;
 
 --
 -- AUTO_INCREMENT for table `compliance_obligations`
@@ -2089,6 +2146,12 @@ ALTER TABLE `journal_entries`
 --
 ALTER TABLE `journal_lines`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `login_attempts`
+--
+ALTER TABLE `login_attempts`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `module_records`
