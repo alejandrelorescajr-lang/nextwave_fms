@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 30, 2026 at 08:23 AM
+-- Generation Time: Dec 30, 2026 at 11:10 AM
 -- Server version: 10.11.20-MariaDB
 -- PHP Version: 8.6.1
 
@@ -967,6 +967,14 @@ CREATE TABLE `login_attempts` (
   `attempted_at` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `login_attempts`
+--
+
+INSERT INTO `login_attempts` (`id`, `email`, `ip_address`, `user_agent`, `success`, `reason`, `attempted_at`) VALUES
+(1, 'admin@nextwavetechconn.com', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 1, 'ok', '2026-12-30 07:23:21'),
+(2, 'admin@nextwavetechconn.com', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 1, 'ok', '2026-12-30 09:53:12');
+
 -- --------------------------------------------------------
 
 --
@@ -1419,8 +1427,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `password_hash`, `role`, `is_active`, `last_login`, `created_at`, `updated_at`) VALUES
-(1, 'admin@nextwavetechconn.com', 'admin@nextwavetechconn.com', '$2y$12$cUtN7lW5kRPjuMr27.OqpO28jArzbrXUBZhw/.IN0qXaIfiGtyxlW', 'Administrator', 1, '2026-12-30 15:08:36', '2026-12-26 10:45:17', '2026-12-30 07:08:36'),
-(2, 'Alejandre A. Loresca Jr.', 'alejandre.lorescajr@nextwavetechconn.com', '$2y$12$FYszZhRQA2MU/4hcisGpWeZXeycOrJSI0mGpHuTWO0XeQuBZi4XBe', 'Accountant', 1, NULL, '2026-12-26 17:21:35', '2026-12-26 17:21:35');
+(1, 'admin', 'admin@nextwavetechconn.com', '$2y$12$WxOko9eyn8440z3Yx5yVhOKlzN.k3k7Q2e4/657dbF2PEdaz.QpUi', 'Administrator', 1, '2026-12-30 17:53:12', '2026-12-26 10:45:17', '2026-12-30 09:53:12'),
+(2, 'Alejandre A. Loresca Jr.', 'alejandre.lorescajr@nextwavetechconn.com', '$2y$12$WxOko9eyn8440z3Yx5yVhOKlzN.k3k7Q2e4/657dbF2PEdaz.QpUi', 'Accountant', 1, NULL, '2026-12-26 17:21:35', '2026-12-30 09:30:59');
 
 -- --------------------------------------------------------
 
@@ -2151,7 +2159,7 @@ ALTER TABLE `journal_lines`
 -- AUTO_INCREMENT for table `login_attempts`
 --
 ALTER TABLE `login_attempts`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `module_records`

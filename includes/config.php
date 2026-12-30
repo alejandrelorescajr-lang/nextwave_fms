@@ -6,7 +6,7 @@ define('DB_NAME', 'nextwave_fms');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 define('APP_NAME', 'NEXTWAVE Financial Management System');
-define('APP_BASE_URL', '/nextwave'); // Example: '/nextwave-fms' when installed in a subfolder
+define('APP_BASE_URL', '/nextwave_fms'); // Example: '/nextwave-fms' when installed in a subfolder
 
 function db(): PDO {
     static $pdo = null;
